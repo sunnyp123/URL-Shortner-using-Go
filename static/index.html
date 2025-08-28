@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Go URL Shortener</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 50px; }
+    input { padding: 8px; width: 300px; }
+    button { padding: 8px 16px; margin-left: 5px; }
+    #result { margin-top: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>🚀 Go URL Shortener</h1>
+  <input type="text" id="urlInput" placeholder="Enter a URL" />
+  <button onclick="shortenURL()">Shorten</button>
+  <div id="result"></div>
+
+  <script>
+    async function shortenURL() {
+      const url = document.getElementById("urlInput").value;
+      const response = await fetch("http://localhost:8080/shorten", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url })
+      });
+
+      if (!response.ok) {
+        document.getElementById("result").innerText = "❌ Error: " + response.statusText;
+        return;
+      }
+
+      const data = await response.json();
+      document.getElementById("result").innerHTML = `✅ Short URL: <a href="${data.short_url}" target="_blank">${data.short_url}</a>`;
+    }
+  </script>
+</body>
+</html>
